@@ -41,6 +41,14 @@
   }
 }
 
+.cairo-bg-stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100%;
+}
+
 .cairo-bg-sun {
   top: 14%;
   left: 14%;
@@ -57,8 +65,7 @@
 .cairo-bg-tower {
   right: 7vw;
   bottom: 0;
-  height: min(78vh, 700px);
-  height: min(78lvh, 700px);
+  height: min(78%, 700px);
 }
 
 @media (max-width: 700px) {
@@ -68,7 +75,6 @@
 
   .cairo-bg-tower {
     right: -12px;
-    height: 38vh;
-    height: 38lvh;
+    height: 38%;
   }
 }
