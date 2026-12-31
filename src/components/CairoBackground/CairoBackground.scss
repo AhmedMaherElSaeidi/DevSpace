@@ -1,0 +1,74 @@
+.cairo-bg {
+  // Pinned to the screen so it stays put while the page scrolls
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  // Large viewport height ignores the mobile address bar showing and hiding
+  height: 100vh;
+  height: 100lvh;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  color: var(--text-color);
+  background: var(--bg-color-3);
+
+  svg {
+    position: absolute;
+    display: block;
+    opacity: 0.5; // lower = dimmer
+  }
+
+  .face {
+    fill: currentColor;
+    fill-opacity: 0.07;
+  }
+
+  .shade {
+    fill: currentColor;
+    fill-opacity: 0.15;
+  }
+
+  .edge {
+    stroke: currentColor;
+    stroke-opacity: 0.35;
+    stroke-width: 1.2;
+    stroke-linejoin: round;
+  }
+
+  path.edge:not(.face):not(.shade):not([fill]) {
+    fill: none;
+  }
+}
+
+.cairo-bg-sun {
+  top: 14%;
+  left: 14%;
+  width: clamp(60px, 9vw, 130px);
+  fill: var(--coral-soft);
+}
+
+.cairo-bg-pyramids {
+  left: 0;
+  bottom: 0;
+  width: min(46vw, 680px);
+}
+
+.cairo-bg-tower {
+  right: 7vw;
+  bottom: 0;
+  height: min(78vh, 700px);
+  height: min(78lvh, 700px);
+}
+
+@media (max-width: 700px) {
+  .cairo-bg-pyramids {
+    width: 75vw;
+  }
+
+  .cairo-bg-tower {
+    right: -12px;
+    height: 38vh;
+    height: 38lvh;
+  }
+}
