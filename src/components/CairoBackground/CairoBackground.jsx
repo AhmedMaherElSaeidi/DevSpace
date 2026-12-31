@@ -30,7 +30,7 @@ const CairoBackground = ({ className = "" }) => {
         <div className={`cairo-bg ${className}`.trim()} aria-hidden="true">
             <div className="cairo-bg-stage" ref={stageRef}>
                 <svg className="cairo-bg-sun" viewBox="0 0 100 100" focusable="false">
-                    <circle cx="50" cy="50" r="50" />
+                    <circle className="face edge" cx="50" cy="50" r="49" />
                 </svg>
 
                 <svg className="cairo-bg-pyramids" viewBox="0 0 600 300" focusable="false">
