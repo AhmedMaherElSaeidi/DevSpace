@@ -90,3 +90,26 @@ small {
   font-size: 0.875rem;
   opacity: 0.85;
 }
+
+/* Cairo scrollbar: a sandstone thumb with a sunset glow on hover */
+::-webkit-scrollbar {
+  width: 12px;
+}
+::-webkit-scrollbar-track {
+  background: var(--from);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(var(--coral-soft), #a8743f 45%, #865a31);
+  border: 3px solid var(--from);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--coral-soft);
+}
+/* Firefox */
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-color: #a8743f var(--from);
+    scrollbar-width: thin;
+  }
+}
