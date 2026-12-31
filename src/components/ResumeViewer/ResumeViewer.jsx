@@ -1,13 +1,23 @@
 import { useEffect, useState } from "react";
+import { Document, Page, pdfjs } from "react-pdf";
 import { FaArrowLeft, FaDownload } from "react-icons/fa6";
+import "react-pdf/dist/Page/AnnotationLayer.css";
 import "./ResumeViewer.scss";
 
-// Cloudinary turns each PDF page into a picture, which every phone can show
-const pageUrl = (url, page) => url.replace("/upload/", `/upload/pg_${page},w_1400,q_auto,f_jpg/`);
+pdfjs.GlobalWorkerOptions.workerSrc = new URL("pdfjs-dist/build/pdf.worker.min.mjs", import.meta.url).toString();
+
+// Fit the screen, up to a comfortable reading width
+const pageWidth = () => Math.min(window.innerWidth - 24, 800);
 
 export default function ResumeViewer({ url, onClose }) {
-  const [count, setCount] = useState(1);
-  const [failed, setFailed] = useState(false);
+  const [pages, setPages] = useState(0);
+  const [width, setWidth] = useState(pageWidth);
+
+  useEffect(() => {
+    const resize = () => setWidth(pageWidth());
+    window.addEventListener("resize", resize);
+    return () => window.removeEventListener("resize", resize);
+  }, []);
 
   // The phone's back button closes the viewer instead of leaving the site
   useEffect(() => {
@@ -15,11 +25,6 @@ export default function ResumeViewer({ url, onClose }) {
     window.addEventListener("popstate", onClose);
     return () => window.removeEventListener("popstate", onClose);
   }, [onClose]);
-
-  const handleError = (page) => {
-    if (page === 1) setFailed(true);
-    else setCount(page - 1); // past the last page
-  };
 
   return (
     <div className="resume" role="dialog" aria-modal="true" aria-label="Resume">
@@ -33,19 +38,17 @@ export default function ResumeViewer({ url, onClose }) {
       </div>
 
       <div className="resume-pages">
-        {failed ? (
-          <p>Couldn’t show the CV here. Use Download instead.</p>
-        ) : (
-          Array.from({ length: count }, (_, i) => i + 1).map((page) => (
-            <img
-              key={page}
-              src={pageUrl(url, page)}
-              alt={`CV page ${page}`}
-              onLoad={() => setCount((c) => Math.max(c, page + 1))}
-              onError={() => handleError(page)}
-            />
-          ))
-        )}
+        <Document
+          file={url}
+          externalLinkTarget="_blank"
+          onLoadSuccess={({ numPages }) => setPages(numPages)}
+          loading={<p>Loading CV…</p>}
+          error={<p>Couldn’t show the CV here. Use Download instead.</p>}
+        >
+          {Array.from({ length: pages }, (_, i) => (
+            <Page key={i} pageNumber={i + 1} width={width} renderTextLayer={false} />
+          ))}
+        </Document>
       </div>
     </div>
   );

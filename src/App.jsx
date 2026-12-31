@@ -1,10 +1,12 @@
-import { useCallback, useEffect, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useState } from "react";
 import CairoBackground from "./components/CairoBackground/CairoBackground.jsx";
-import ResumeViewer from "./components/ResumeViewer/ResumeViewer.jsx";
 import ProfileHeader from "./components/ProfileHeader.jsx";
-import Spinner from "./components/Spinner/Spinner.jsx";
 import SocialList from "./components/SocialList.jsx";
+import Spinner from "./components/Spinner/Spinner.jsx";
 import { useProfile } from "./hooks/useProfile.js";
+
+// Downloaded only when someone opens the CV
+const ResumeViewer = lazy(() => import("./components/ResumeViewer/ResumeViewer.jsx"));
 
 export default function App() {
   const { profile, failed } = useProfile();
@@ -25,7 +27,11 @@ export default function App() {
         <>
           <ProfileHeader {...profile} />
           <SocialList socialApps={profile.socialApps} cv={profile.cv} onOpenCv={() => setShowCv(true)} />
-          {showCv && <ResumeViewer url={profile.cv} onClose={closeCv} />}
+          {showCv && (
+            <Suspense fallback={null}>
+              <ResumeViewer url={profile.cv} onClose={closeCv} />
+            </Suspense>
+          )}
         </>
       )}
     </main>
