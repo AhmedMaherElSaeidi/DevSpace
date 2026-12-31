@@ -28,7 +28,13 @@ export default function App() {
           <ProfileHeader {...profile} />
           <SocialList socialApps={profile.socialApps} cv={profile.cv} onOpenCv={() => setShowCv(true)} />
           {showCv && (
-            <Suspense fallback={null}>
+            <Suspense
+              fallback={
+                <div style={{ position: "fixed", inset: 0, zIndex: 20, display: "grid", placeItems: "center", background: "var(--from)" }}>
+                  <Spinner />
+                </div>
+              }
+            >[]
               <ResumeViewer url={profile.cv} onClose={closeCv} />
             </Suspense>
           )}
