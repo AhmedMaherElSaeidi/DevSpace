@@ -11,12 +11,24 @@
   box-sizing: border-box;
   margin: 0;
 }
+/* The page itself never scrolls, so the phone's address bar stays put */
+html,
+body,
+#root {
+  height: 100%;
+  overflow: hidden;
+}
 body {
-  min-height: 100vh;
-  padding: 4rem 1rem;
   background: var(--from);
   color: var(--text-color);
   font-family: sans-serif;
+}
+/* The content scrolls here instead */
+#root {
+  height: 100dvh;
+  padding: 4rem 1rem;
+  overflow-y: auto;
+  overscroll-behavior: none;
 }
 main {
   max-width: 34.5rem;
@@ -108,7 +120,7 @@ small {
 }
 /* Firefox */
 @supports not selector(::-webkit-scrollbar) {
-  html {
+  #root {
     scrollbar-color: #a8743f var(--from);
     scrollbar-width: thin;
   }
