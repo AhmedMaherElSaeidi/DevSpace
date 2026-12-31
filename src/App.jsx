@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import CairoBackground from "./components/CairoBackground/CairoBackground.jsx";
 import ProfileHeader from "./components/ProfileHeader.jsx";
 import SocialList from "./components/SocialList.jsx";
@@ -6,6 +7,10 @@ import { useProfile } from "./hooks/useProfile.js";
 
 export default function App() {
   const { profile, failed } = useProfile();
+
+  useEffect(() => {
+    if (profile?.name) document.title = [profile.name, profile.title || "Links"].join(" | ");
+  }, [profile]);
 
   return (
     <main>
