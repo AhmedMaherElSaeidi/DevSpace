@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { FaArrowLeft, FaDownload } from "react-icons/fa6";
-import "./ResumeViewer.css";
+import "./ResumeViewer.scss";
 
 // Cloudinary turns each PDF page into a picture, which every phone can show
 const pageUrl = (url, page) => url.replace("/upload/", `/upload/pg_${page},w_1400,q_auto,f_jpg/`);
