@@ -55,3 +55,21 @@ const CairoBackground = ({ className = "" }) => {
                         <pattern id={latticeId} width="12" height="18" patternUnits="userSpaceOnUse">
                             <path className="edge" d="M0 0 L12 18 M12 0 L0 18" />
                         </pattern>
+                    </defs>
+                    {/* Antenna and top decks */}
+                    <path className="edge" d="M100 4 V62 M92 34 H108" />
+                    <path className="shade edge" d="M88 62 H112 V80 H88 Z M70 80 H130 V94 H70 Z" />
+                    {/* Lotus-shaped crown */}
+                    <path className="face edge" d="M70 94 Q72 134 84 160 H116 Q128 134 130 94 Z" />
+                    <path className="edge" d="M85 94 Q84 132 92 160 M100 94 V160 M115 94 Q116 132 108 160" />
+                    {/* Latticed shaft */}
+                    <path className="edge" fill={`url(#${latticeId})`} d="M84 160 H116 L122 540 H78 Z" />
+                    {/* Base */}
+                    <path className="shade edge" d="M78 540 H122 L148 580 H52 Z M34 580 H166 V600 H34 Z" />
+                </svg>
+            </div>
+        </div>
+    );
+};
+
+export default CairoBackground;
