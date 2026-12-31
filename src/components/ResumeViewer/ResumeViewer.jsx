@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Document, Page, pdfjs } from "react-pdf";
 import { FaArrowLeft, FaDownload } from "react-icons/fa6";
 import "react-pdf/dist/Page/AnnotationLayer.css";
+import "react-pdf/dist/Page/TextLayer.css";
 import "./ResumeViewer.scss";
 
 pdfjs.GlobalWorkerOptions.workerSrc = new URL("pdfjs-dist/build/pdf.worker.min.mjs", import.meta.url).toString();
@@ -46,7 +47,7 @@ export default function ResumeViewer({ url, onClose }) {
           error={<p>Couldn’t show the CV here. Use Download instead.</p>}
         >
           {Array.from({ length: pages }, (_, i) => (
-            <Page key={i} pageNumber={i + 1} width={width} renderTextLayer={false} />
+            <Page key={i} pageNumber={i + 1} width={width} />
           ))}
         </Document>
       </div>
