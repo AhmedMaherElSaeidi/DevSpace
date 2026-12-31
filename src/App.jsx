@@ -1,12 +1,16 @@
-import { useEffect } from "react";
+import { useCallback, useEffect, useState } from "react";
 import CairoBackground from "./components/CairoBackground/CairoBackground.jsx";
 import ProfileHeader from "./components/ProfileHeader.jsx";
 import SocialList from "./components/SocialList.jsx";
+import ResumeViewer from "./components/ResumeViewer.jsx";
 import Spinner from "./components/Spinner/Spinner.jsx";
 import { useProfile } from "./hooks/useProfile.js";
 
 export default function App() {
   const { profile, failed } = useProfile();
+
+  const [showCv, setShowCv] = useState(false);
+  const closeCv = useCallback(() => setShowCv(false), []);
 
   useEffect(() => {
     if (profile?.name) document.title = [profile.name, profile.title || "Links"].join(" | ");
@@ -20,7 +24,8 @@ export default function App() {
       {profile && (
         <>
           <ProfileHeader {...profile} />
-          <SocialList socialApps={profile.socialApps} />
+          <SocialList socialApps={profile.socialApps} cv={profile.cv} onOpenCv={() => setShowCv(true)} />
+          {showCv && <ResumeViewer url={profile.cv} onClose={closeCv} />}
         </>
       )}
     </main>
