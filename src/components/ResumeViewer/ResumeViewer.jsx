@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { Document, Page, pdfjs } from "react-pdf";
 import { FaArrowLeft, FaDownload } from "react-icons/fa6";
-import Spinner from "../Spinner/Spinner.jsx";
 import "react-pdf/dist/Page/AnnotationLayer.css";
 import "react-pdf/dist/Page/TextLayer.css";
 import "./ResumeViewer.scss";
@@ -44,7 +43,7 @@ export default function ResumeViewer({ url, onClose }) {
           file={url}
           externalLinkTarget="_blank"
           onLoadSuccess={({ numPages }) => setPages(numPages)}
-          loading={<Spinner />}
+          loading={<p>Loading CV…</p>}
           error={<p>Couldn’t show the CV here. Use Download instead.</p>}
         >
           {Array.from({ length: pages }, (_, i) => (

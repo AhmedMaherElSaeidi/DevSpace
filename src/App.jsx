@@ -34,7 +34,7 @@ export default function App() {
                   <Spinner />
                 </div>
               }
-            >[]
+            >
               <ResumeViewer url={profile.cv} onClose={closeCv} />
             </Suspense>
           )}
